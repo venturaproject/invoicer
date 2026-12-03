@@ -31,8 +31,15 @@ jobs:
         run: |
           mkdir -p _pages-src/docs
           cp -R docs/site/. _pages-src/
-          cp README.md _pages-src/README.md
-          cp docs/*.md _pages-src/docs/
+          for source in README.md docs/*.md; do
+            destination="${source%.md}.md"
+            permalink="${source%.md}.html"
+            mkdir -p "$(dirname "_pages-src/$destination")"
+            {
+              printf '%s\n' '---' 'layout: default' "permalink: /${permalink#./}" '---' ''
+              sed -E 's#\]\(([^)#]+)\.md([)#])#](\1.html\2#g' "$source"
+            } > "_pages-src/$destination"
+          done
       - name: Build Markdown documentation
         uses: actions/jekyll-build-pages@v1
         with:
