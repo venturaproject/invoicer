@@ -1,92 +1,84 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#101a2b">
-    <meta name="description" content="Invoicer is a local-first desktop invoicing app for freelancers and small businesses.">
-    <title>Invoicer — local-first invoicing</title>
-    <style>
-      :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #101a2b; color: #eef4fa; }
-      * { box-sizing: border-box; }
-      body { margin: 0; background: radial-gradient(ellipse at 75% 0%, #16484d 0, transparent 38rem), #101a2b; }
-      a { color: #72e1c0; text-decoration: none; }
-      a:hover { text-decoration: underline; }
-      .wrap { width: min(1080px, calc(100% - 40px)); margin: auto; }
-      header { display: flex; align-items: center; justify-content: space-between; padding: 26px 0; border-bottom: 1px solid #ffffff1c; }
-      .brand { display: flex; align-items: center; gap: 12px; color: #fff; font-size: 1.15rem; font-weight: 750; letter-spacing: -.03em; }
-      .mark { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 11px; background: #35c59b; color: #10251f; font-weight: 900; }
-      nav { display: flex; gap: 22px; font-size: .92rem; }
-      .hero { display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 54px; padding: 100px 0 84px; }
-      .eyebrow { color: #72e1c0; font-size: .8rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
-      h1 { max-width: 700px; margin: 16px 0; font-size: clamp(2.8rem, 7vw, 5.2rem); letter-spacing: -.065em; line-height: .98; }
-      .lead { max-width: 650px; color: #bbc8d5; font-size: 1.15rem; line-height: 1.75; }
-      .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-      .button { display: inline-flex; min-height: 44px; align-items: center; padding: 0 18px; border: 1px solid #ffffff35; border-radius: 9px; color: #f5fafc; font-weight: 650; }
-      .button.primary { border-color: #35c59b; background: #35c59b; color: #10251f; }
-      .panel { padding: 26px; border: 1px solid #ffffff20; border-radius: 20px; background: #ffffff08; box-shadow: 0 24px 80px #0003; }
-      .panel h2 { margin: 0 0 18px; font-size: 1rem; color: #bdcbd8; }
-      .row { display: flex; justify-content: space-between; padding: 16px 0; border-top: 1px solid #ffffff15; }
-      .row strong { color: #72e1c0; }
-      section { padding: 56px 0; border-top: 1px solid #ffffff18; }
-      h2 { margin: 0 0 20px; font-size: 1.8rem; letter-spacing: -.04em; }
-      .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-      .card { padding: 22px; border: 1px solid #ffffff1c; border-radius: 14px; background: #ffffff07; }
-      .card h3 { margin: 0 0 10px; font-size: 1rem; }
-      .card p, .muted { color: #bbc8d5; line-height: 1.7; }
-      .notice { padding: 22px; border-left: 3px solid #f0bf67; border-radius: 8px; background: #f0bf6710; color: #e8d8ba; line-height: 1.7; }
-      footer { padding: 30px 0 48px; color: #9eacbb; font-size: .9rem; }
-      @media (max-width: 760px) { .hero { grid-template-columns: 1fr; gap: 32px; padding: 68px 0; } .grid { grid-template-columns: 1fr; } nav { gap: 12px; } }
-    </style>
-  </head>
-  <body>
-    <div class="wrap">
-      <header>
-        <a class="brand" href="#top"><span class="mark">I</span> Invoicer</a>
-        <nav aria-label="Main navigation"><a href="#features">Features</a><a href="#status">Status</a><a href="#docs">Docs</a></nav>
-      </header>
-      <main id="top">
-        <div class="hero">
-          <div>
-            <div class="eyebrow">Local-first desktop software</div>
-            <h1>Invoicing that keeps your business close.</h1>
-            <p class="lead">A desktop invoicing app for freelancers and small businesses, built with Tauri, React, Rust, and SQLite. The interface currently supports Spanish-language workflows.</p>
-            <div class="actions">
-              <a class="button primary" href="README.html">Project overview</a>
-              <a class="button" href="#docs">Explore documentation</a>
-            </div>
-          </div>
-          <aside class="panel" aria-label="Project at a glance">
-            <h2>At a glance</h2>
-            <div class="row"><span>Storage</span><strong>Local SQLite</strong></div>
-            <div class="row"><span>Desktop</span><strong>Tauri 2</strong></div>
-            <div class="row"><span>Frontend</span><strong>React + TypeScript</strong></div>
-            <div class="row"><span>Backend</span><strong>Rust</strong></div>
-          </aside>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11130f">
+  <meta name="description" content="Invoicer is a local-first desktop invoicing app for freelancers and small businesses.">
+  <title>Invoicer — invoices, on your terms</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#11130f;--panel:#191c17;--panel2:#20241d;--line:#30352c;--text:#f2f2e9;--muted:#a3a99b;--accent:#c5ed76;--accent-ink:#19200e;--warning:#f2c879;--warning-bg:#f2c87912;--mono:'DM Mono',monospace;--sans:'Manrope',sans-serif}
+    [data-theme="light"]{color-scheme:light;--bg:#f4f4ed;--panel:#fff;--panel2:#eaeee2;--line:#d9ddcf;--text:#20251a;--muted:#646d5b;--accent:#527a20;--accent-ink:#fff;--warning:#80560b;--warning-bg:#f5e8c9}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}a:hover{color:var(--accent)}button{font:inherit}.wrap{width:min(1120px,calc(100% - 48px));margin:auto}
+    header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);z-index:5}.nav{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:11px;align-items:center;font:500 18px var(--mono);letter-spacing:-1px}.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font:700 19px var(--sans)}.links{display:flex;gap:22px;align-items:center;color:var(--muted);font-size:12px}.links a:hover{color:var(--text)}.controls{display:flex;gap:7px}.control{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:5px;padding:8px 10px;font:10px var(--mono);cursor:pointer}.control:hover{border-color:var(--accent)}.github{border:1px solid var(--line);padding:9px 13px;border-radius:5px;color:var(--text)}
+    .hero{position:relative;padding:100px 0 84px;overflow:hidden}.hero:after{content:"";position:absolute;right:-150px;top:-130px;width:620px;height:620px;background:radial-gradient(circle,#c5ed7614,transparent 68%);pointer-events:none}.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:54px;align-items:center;position:relative;z-index:1}.eyebrow,.kicker{font:10px var(--mono);letter-spacing:1.6px;text-transform:uppercase;color:var(--accent)}.eyebrow{display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:20px;height:1px;background:var(--accent)}h1{font-size:clamp(54px,7vw,86px);letter-spacing:-.075em;line-height:.98;margin:24px 0 22px;font-weight:600;max-width:660px}h1 span{color:var(--accent)}.lead{max-width:520px;color:var(--muted);font-size:15px;line-height:1.85}.actions{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}.button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:5px;font-size:12px;font-weight:700}.button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.button:hover{border-color:var(--accent);text-decoration:none}.hero-meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:27px;color:var(--muted);font:10px var(--mono)}.hero-meta span:before{content:"●";color:var(--accent);margin-right:7px;font-size:8px}
+    .invoice-window{border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden;box-shadow:0 28px 80px #0005;transform:rotate(1deg)}.window-top{height:43px;display:flex;align-items:center;padding:0 15px;border-bottom:1px solid var(--line);gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:#68705f}.window-title{margin-left:7px;color:var(--muted);font:10px var(--mono)}.invoice-paper{margin:22px;padding:25px;background:var(--bg);border:1px solid var(--line);border-radius:5px}.paper-head{display:flex;justify-content:space-between;align-items:start;gap:10px}.paper-brand{font-size:17px;font-weight:800;letter-spacing:-.06em}.paper-brand i{font-style:normal;color:var(--accent)}.paper-tag{font:9px var(--mono);color:var(--accent);letter-spacing:1px}.paper-number{font:10px var(--mono);color:var(--muted);margin-top:5px}.paper-rule{height:1px;background:var(--line);margin:18px 0}.paper-label{font:8px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:6px}.paper-customer{font-size:12px;font-weight:700}.paper-detail{font-size:9px;color:var(--muted);margin-top:4px}.paper-lines{margin-top:20px}.paper-row{display:grid;grid-template-columns:1fr 48px 65px;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:9px}.paper-row.head{font:8px var(--mono);color:var(--muted);text-transform:uppercase}.paper-row span:last-child{text-align:right}.paper-total{display:flex;justify-content:space-between;align-items:center;margin-top:15px;font-size:11px;font-weight:700}.paper-total strong{font:500 18px var(--mono);color:var(--accent)}.paper-foot{display:flex;justify-content:space-between;margin-top:20px;padding-top:12px;border-top:1px dashed var(--line);color:var(--muted);font:8px var(--mono)}
+    .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}.strip .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:var(--muted);font:9px var(--mono);letter-spacing:.8px;text-transform:uppercase}.strip strong{color:var(--text);font-weight:400}
+    section{padding:82px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:30px}h2{font-size:clamp(32px,4vw,47px);letter-spacing:-.065em;line-height:1.08;margin:12px 0 0;font-weight:600}.section-note{max-width:330px;color:var(--muted);font-size:12px;line-height:1.8}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{padding:23px;background:var(--panel);border:1px solid var(--line);border-radius:6px;min-height:174px}.icon{font:9px var(--mono);letter-spacing:1px;color:var(--accent);margin-bottom:26px}.card h3{font-size:14px;margin:0 0 9px}.card p{font-size:11px;line-height:1.8;color:var(--muted);margin:0}
+    .privacy{display:grid;grid-template-columns:.75fr 1.25fr;gap:35px;padding:35px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(125deg,var(--panel),transparent)}.privacy h2{font-size:32px}.privacy p{color:var(--muted);font-size:12px;line-height:1.9;margin:0}.privacy-points{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.privacy-points span{padding:11px;border:1px solid var(--line);border-radius:4px;color:var(--text);font:9px var(--mono)}.privacy-points span:before{content:"↗";color:var(--accent);margin-right:8px}
+    .notice{padding:20px 22px;border:1px solid color-mix(in srgb,var(--warning) 35%,transparent);border-left:3px solid var(--warning);border-radius:6px;background:var(--warning-bg);color:var(--text);font-size:11px;line-height:1.85}.notice strong{color:var(--warning)}.notice a{color:var(--warning);text-decoration:underline}
+    .download{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:7px}.download p{color:var(--muted);font-size:12px;line-height:1.7;margin:8px 0 0}.download .button{white-space:nowrap}.platforms{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.platforms span{padding:7px 9px;border:1px solid var(--line);border-radius:4px;color:var(--muted);font:9px var(--mono)}.docs-grid{margin-top:20px}.docs-grid .card{min-height:145px}.text-link{color:var(--accent);font:10px var(--mono)}
+    footer{border-top:1px solid var(--line);padding:23px 0;color:var(--muted);font:9px var(--mono)}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}footer a:hover{color:var(--accent)}
+    @media(max-width:760px){.wrap{width:min(100% - 34px,1120px)}.links{gap:9px}.links>a:not(.github){display:none}.hero{padding:70px 0 58px}.hero-grid{grid-template-columns:1fr;gap:40px}h1{font-size:58px}.lead{font-size:14px}.invoice-window{max-width:520px}.strip .wrap{justify-content:flex-start;gap:12px 20px}.strip strong{display:none}section{padding:64px 0}.section-head{display:block}.section-note{margin-top:14px}.grid{grid-template-columns:1fr}.card{min-height:auto}.icon{margin-bottom:19px}.privacy{grid-template-columns:1fr;padding:24px;gap:18px}.download{align-items:flex-start;flex-direction:column}}
+    @media(max-width:430px){.brand{font-size:16px}.brand-mark{width:31px;height:31px}.links{gap:6px}.control{padding:8px}.github{padding:8px}.invoice-paper{margin:12px;padding:18px}.paper-row{grid-template-columns:1fr 36px 55px}.privacy-points{grid-template-columns:1fr}h1{font-size:51px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header><nav class="wrap nav" aria-label="Main navigation">
+    <a class="brand" href="#top"><span class="brand-mark">I</span> invoicer</a>
+    <div class="links"><a href="#features" data-i18n="navFeatures">Features</a><a href="#privacy" data-i18n="navPrivacy">Privacy</a><a href="#downloads" data-i18n="navDownloads">Downloads</a><div class="controls"><button class="control" id="language-toggle" type="button" aria-label="Cambiar idioma">ES</button><button class="control" id="theme-toggle" type="button" aria-label="Switch to light mode">☼ Light</button></div><a class="github" href="https://github.com/venturaproject/invoicer">GitHub ↗</a></div>
+  </nav></header>
+  <main id="top">
+    <section class="hero"><div class="wrap hero-grid">
+      <div><div class="eyebrow" data-i18n="eyebrow">Invoicing, close to home</div>
+        <h1 data-i18n-html="heroTitle">Your invoices.<br><span>Your business.</span></h1>
+        <p class="lead" data-i18n="heroLead">A desktop invoicing workspace for freelancers and small businesses. Keep your records on your computer, prepare invoices at your own pace, and stay in control of your data.</p>
+        <div class="actions"><a class="button primary" href="#downloads" data-i18n="ctaDownload">Explore downloads ↗</a><a class="button" href="https://github.com/venturaproject/invoicer" data-i18n="ctaSource">View source code</a></div>
+        <div class="hero-meta"><span data-i18n="metaLocal">Local-first</span><span>SQLite · Rust · Tauri</span><span data-i18n="metaOpen">Open source · AGPL-3.0</span></div>
+      </div>
+      <div class="invoice-window" role="img" data-i18n-label="invoiceMockLabel" aria-label="Illustrative invoice preview">
+        <div class="window-top"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="window-title" data-i18n="mockTitle">Invoice preview · local draft</span></div>
+        <div class="invoice-paper"><div class="paper-head"><div><div class="paper-brand">invoicer<i>.</i></div><div class="paper-number">INV · 2026 · 0042</div></div><div class="paper-tag" data-i18n="mockDraft">DRAFT</div></div>
+          <div class="paper-rule"></div><div class="paper-label" data-i18n="mockBillTo">BILL TO</div><div class="paper-customer" data-i18n="mockCustomer">Studio North</div><div class="paper-detail">Calle Mayor 18 · Madrid</div>
+          <div class="paper-lines"><div class="paper-row head"><span data-i18n="mockDescription">Description</span><span data-i18n="mockQty">Qty</span><span data-i18n="mockAmount">Amount</span></div><div class="paper-row"><span data-i18n="mockService">Design services</span><span>12 h</span><span>€ 720.00</span></div><div class="paper-row"><span data-i18n="mockConsulting">Consulting</span><span>4 h</span><span>€ 280.00</span></div></div>
+          <div class="paper-total"><span data-i18n="mockTotal">Total</span><strong>€ 1,000</strong></div><div class="paper-foot"><span data-i18n="mockLocalOnly">Illustrative · stored locally</span><span>EUR</span></div>
         </div>
-        <section id="features">
-          <h2>Built for everyday invoicing</h2>
-          <div class="grid">
-            <article class="card"><h3>Keep data local</h3><p>Company, customer, product, invoice, and payment data is stored in the local app database.</p></article>
-            <article class="card"><h3>Draft before issue</h3><p>Prepare editable drafts, then explicitly assign a persistent local number when issuing.</p></article>
-            <article class="card"><h3>Portable records</h3><p>Preview and export PDFs, track payments, and create local backups.</p></article>
-          </div>
-        </section>
-        <section id="status">
-          <h2>Important: current compliance status</h2>
-          <div class="notice"><strong>Invoicer is not certified or declared compliant as Spanish invoicing software or VERI*FACTU.</strong> The current issue workflow is a local development/preparation step. It does not send records to AEAT, generate an official verification QR code, or establish legal compliance. Do not rely on it as a production fiscal invoicing system.</div>
-        </section>
-        <section id="docs">
-          <h2>Documentation</h2>
-          <p class="muted">Repository documentation is maintained in English. See the project README and documentation directory for development setup, architecture, security, and the readiness plan.</p>
-          <div class="grid">
-            <article class="card"><h3><a href="README.html">Project README</a></h3><p>Features, getting started, checks, versioning, and release process.</p></article>
-            <article class="card"><h3><a href="docs/ARCHITECTURE.html">Architecture &amp; engineering</a></h3><p>Frontend, backend, security, and quality conventions for contributors.</p></article>
-            <article class="card"><h3><a href="docs/VERIFACTU.html">SIF / VERI*FACTU</a></h3><p>Current boundaries, implemented safeguards, open decisions, and future phases.</p></article>
-          </div>
-        </section>
-      </main>
-      <footer>Invoicer · Local-first invoicing · This site describes a project in development and is not tax or legal advice.</footer>
-    </div>
-  </body>
+      </div>
+    </div></section>
+    <div class="strip"><div class="wrap"><span><strong>Tauri 2</strong> · desktop</span><span><strong>SQLite</strong> · local data</span><span><strong>Rust</strong> · native core</span><span data-i18n="stripPlatforms"><strong>Cross-platform</strong> · macOS / Linux / Windows</span></div></div>
+    <section id="features"><div class="wrap"><div class="section-head"><div><div class="kicker" data-i18n="featuresKicker">A calmer way to invoice</div><h2 data-i18n-html="featuresTitle">The essentials,<br>without the noise.</h2></div><p class="section-note" data-i18n="featuresNote">A focused desktop toolkit for keeping everyday business records organized and accessible.</p></div>
+      <div class="grid">
+        <article class="card"><div class="icon">01 / <span data-i18n="featureLocalLabel">LOCAL DATA</span></div><h3 data-i18n="featureLocalTitle">Your records stay yours</h3><p data-i18n="featureLocalText">Company, customer, product, invoice, and payment data is stored in the local app database on your device.</p></article>
+        <article class="card"><div class="icon">02 / <span data-i18n="featureIssueLabel">INVOICE FLOW</span></div><h3 data-i18n="featureIssueTitle">Draft first, issue deliberately</h3><p data-i18n="featureIssueText">Prepare editable drafts, then assign a persistent local number through an explicit issue action.</p></article>
+        <article class="card"><div class="icon">03 / <span data-i18n="featureBackupLabel">PORTABLE RECORDS</span></div><h3 data-i18n="featureBackupTitle">Useful records, ready to hand</h3><p data-i18n="featureBackupText">Preview and export PDFs, track payments, and make local backups of your data.</p></article>
+      </div>
+    </div></section>
+    <section id="privacy"><div class="wrap privacy"><div><div class="kicker" data-i18n="privacyKicker">Designed for ownership</div><h2 data-i18n-html="privacyTitle">Your business,<br>your computer.</h2></div><div><p data-i18n="privacyText">Invoicer is built around a straightforward idea: your business records belong on your device and remain under your control. It works with a local database and does not send invoice records to AEAT.</p><div class="privacy-points"><span data-i18n="privacyPoint1">Local SQLite database</span><span data-i18n="privacyPoint2">No account required</span><span data-i18n="privacyPoint3">Backup and restore</span><span data-i18n="privacyPoint4">Open-source code</span></div></div></div></section>
+    <section id="status"><div class="wrap"><div class="section-head"><div><div class="kicker" data-i18n="statusKicker">Clear boundaries</div><h2 data-i18n="statusTitle">Know what it is — and isn't.</h2></div></div><div class="notice"><strong data-i18n="statusStrong">Important: Invoicer is not certified or declared compliant as Spanish invoicing software or VERI*FACTU.</strong> <span data-i18n="statusText">The current issue workflow is a local development and preparation step. It does not send records to AEAT, generate an official verification QR code, or establish legal compliance. Do not rely on it as a production fiscal invoicing system.</span> <a href="docs/VERIFACTU.html" data-i18n="statusLink">Read the project status and boundaries ↗</a></div></div></section>
+    <section id="downloads"><div class="wrap"><div class="section-head"><div><div class="kicker" data-i18n="downloadKicker">Try Invoicer</div><h2 data-i18n="downloadTitle">Get the latest release.</h2></div><p class="section-note" data-i18n="downloadNote">Choose an installer for your platform. Current downloads are unsigned; see the release notes before installing.</p></div>
+      <div class="download"><div><div class="kicker" data-i18n="latestRelease">LATEST RELEASE · v0.1.0</div><p data-i18n="downloadDescription">Desktop installers for Apple Silicon and Intel Macs, Linux x64, and Windows x64.</p><div class="platforms"><span>macOS · ARM64 / x64</span><span>Linux · x64</span><span>Windows · x64</span></div></div><a class="button primary" href="https://github.com/venturaproject/invoicer/releases/latest" data-i18n="downloadButton">Downloads ↗</a></div>
+      <div class="grid docs-grid">
+        <article class="card"><div class="icon">01 / README</div><h3 data-i18n="docOverviewTitle">Project overview</h3><p data-i18n="docOverviewText">Features, development setup, versioning, and releases.</p><a class="text-link" href="README.html" data-i18n="readMore">Read more ↗</a></article>
+        <article class="card"><div class="icon">02 / ENGINEERING</div><h3 data-i18n="docEngineeringTitle">Architecture &amp; quality</h3><p data-i18n="docEngineeringText">How the app is structured and how changes are checked.</p><a class="text-link" href="docs/ARCHITECTURE.html" data-i18n="readMore">Read more ↗</a></article>
+        <article class="card"><div class="icon">03 / ROADMAP</div><h3 data-i18n="docFiscalTitle">SIF / VERI*FACTU readiness</h3><p data-i18n="docFiscalText">Current safeguards, open questions, and future implementation phases.</p><a class="text-link" href="docs/VERIFACTU.html" data-i18n="readMore">Read more ↗</a></article>
+      </div>
+    </div></section>
+  </main>
+  <footer><div class="wrap"><span>© Invoicer · <span data-i18n="footerLocal">Local-first invoicing</span> · AGPL-3.0</span><span><a href="https://github.com/venturaproject/invoicer">GitHub ↗</a> · <a href="https://github.com/venturaproject/invoicer/blob/main/LICENSE">License</a> · <span data-i18n="footerDisclaimer">Project in development · Not tax or legal advice</span></span></div></footer>
+  <script>
+    const translations={
+      en:{navFeatures:"Features",navPrivacy:"Privacy",navDownloads:"Downloads",eyebrow:"Invoicing, close to home",heroTitle:'Your invoices.<br><span>Your business.</span>',heroLead:"A desktop invoicing workspace for freelancers and small businesses. Keep your records on your computer, prepare invoices at your own pace, and stay in control of your data.",ctaDownload:"Explore downloads ↗",ctaSource:"View source code",metaLocal:"Local-first",metaOpen:"Open source · AGPL-3.0",invoiceMockLabel:"Illustrative invoice preview",mockTitle:"Invoice preview · local draft",mockDraft:"DRAFT",mockBillTo:"BILL TO",mockCustomer:"Studio North",mockDescription:"Description",mockQty:"Qty",mockAmount:"Amount",mockService:"Design services",mockConsulting:"Consulting",mockTotal:"Total",mockLocalOnly:"Illustrative · stored locally",stripPlatforms:"<strong>Cross-platform</strong> · macOS / Linux / Windows",featuresKicker:"A calmer way to invoice",featuresTitle:"The essentials,<br>without the noise.",featuresNote:"A focused desktop toolkit for keeping everyday business records organized and accessible.",featureLocalLabel:"LOCAL DATA",featureLocalTitle:"Your records stay yours",featureLocalText:"Company, customer, product, invoice, and payment data is stored in the local app database on your device.",featureIssueLabel:"INVOICE FLOW",featureIssueTitle:"Draft first, issue deliberately",featureIssueText:"Prepare editable drafts, then assign a persistent local number through an explicit issue action.",featureBackupLabel:"PORTABLE RECORDS",featureBackupTitle:"Useful records, ready to hand",featureBackupText:"Preview and export PDFs, track payments, and make local backups of your data.",privacyKicker:"Designed for ownership",privacyTitle:"Your business,<br>your computer.",privacyText:"Invoicer is built around a straightforward idea: your business records belong on your device and remain under your control. It works with a local database and does not send invoice records to AEAT.",privacyPoint1:"Local SQLite database",privacyPoint2:"No account required",privacyPoint3:"Backup and restore",privacyPoint4:"Open-source code",statusKicker:"Clear boundaries",statusTitle:"Know what it is — and isn't.",statusStrong:"Important: Invoicer is not certified or declared compliant as Spanish invoicing software or VERI*FACTU.",statusText:"The current issue workflow is a local development and preparation step. It does not send records to AEAT, generate an official verification QR code, or establish legal compliance. Do not rely on it as a production fiscal invoicing system.",statusLink:"Read the project status and boundaries ↗",downloadKicker:"Try Invoicer",downloadTitle:"Get the latest release.",downloadNote:"Choose an installer for your platform. Current downloads are unsigned; see the release notes before installing.",latestRelease:"LATEST RELEASE · v0.1.0",downloadDescription:"Desktop installers for Apple Silicon and Intel Macs, Linux x64, and Windows x64.",downloadButton:"Downloads ↗",docOverviewTitle:"Project overview",docOverviewText:"Features, development setup, versioning, and releases.",docEngineeringTitle:"Architecture & quality",docEngineeringText:"How the app is structured and how changes are checked.",docFiscalTitle:"SIF / VERI*FACTU readiness",docFiscalText:"Current safeguards, open questions, and future implementation phases.",readMore:"Read more ↗",footerLocal:"Local-first invoicing",footerDisclaimer:"Project in development · Not tax or legal advice"},
+      es:{navFeatures:"Funciones",navPrivacy:"Privacidad",navDownloads:"Descargas",eyebrow:"Facturación, en tus manos",heroTitle:'Tus facturas.<br><span>Tu negocio.</span>',heroLead:"Un espacio de facturación de escritorio para profesionales y pequeñas empresas. Guarda tus registros en tu ordenador, prepara facturas a tu ritmo y mantén el control de tus datos.",ctaDownload:"Ver descargas ↗",ctaSource:"Ver código fuente",metaLocal:"Datos locales",metaOpen:"Código abierto · AGPL-3.0",invoiceMockLabel:"Vista ilustrativa de una factura",mockTitle:"Vista previa · borrador local",mockDraft:"BORRADOR",mockBillTo:"FACTURAR A",mockCustomer:"Studio Norte",mockDescription:"Descripción",mockQty:"Cant.",mockAmount:"Importe",mockService:"Servicios de diseño",mockConsulting:"Consultoría",mockTotal:"Total",mockLocalOnly:"Ilustrativo · guardado localmente",stripPlatforms:"<strong>Multiplataforma</strong> · macOS / Linux / Windows",featuresKicker:"Facturar con más calma",featuresTitle:"Lo esencial,<br>sin distracciones.",featuresNote:"Herramientas de escritorio centradas en mantener ordenados y accesibles los registros del día a día.",featureLocalLabel:"DATOS LOCALES",featureLocalTitle:"Tus registros son tuyos",featureLocalText:"Los datos de empresa, clientes, productos, facturas y pagos se guardan en la base de datos local de tu dispositivo.",featureIssueLabel:"FLUJO DE FACTURACIÓN",featureIssueTitle:"Primero borrador, luego emisión",featureIssueText:"Prepara borradores editables y asigna un número local persistente mediante una acción explícita de emisión.",featureBackupLabel:"REGISTROS PORTÁTILES",featureBackupTitle:"Información útil y accesible",featureBackupText:"Previsualiza y exporta PDF, registra pagos y crea copias locales de seguridad.",privacyKicker:"Diseñada para que tengas el control",privacyTitle:"Tu negocio,<br>tu ordenador.",privacyText:"Invoicer parte de una idea sencilla: los registros de tu negocio están en tu dispositivo y bajo tu control. Funciona con una base de datos local y no envía facturas a la AEAT.",privacyPoint1:"Base de datos SQLite local",privacyPoint2:"No necesitas una cuenta",privacyPoint3:"Copias y restauración",privacyPoint4:"Código abierto",statusKicker:"Límites claros",statusTitle:"Saber qué es — y qué no es.",statusStrong:"Importante: Invoicer no está certificado ni declarado conforme como software de facturación español o VERI*FACTU.",statusText:"El flujo actual de emisión es un paso local de desarrollo y preparación. No envía registros a la AEAT, no genera un código QR oficial de verificación ni acredita cumplimiento legal. No debe utilizarse como sistema fiscal de facturación en producción.",statusLink:"Consulta el estado y los límites del proyecto ↗",downloadKicker:"Prueba Invoicer",downloadTitle:"Descarga la última versión.",downloadNote:"Elige el instalador para tu sistema. Las descargas actuales no están firmadas; consulta las notas de versión antes de instalar.",latestRelease:"ÚLTIMA VERSIÓN · v0.1.0",downloadDescription:"Instaladores para Mac con Apple Silicon e Intel, Linux x64 y Windows x64.",downloadButton:"Descargas ↗",docOverviewTitle:"Resumen del proyecto",docOverviewText:"Funciones, configuración de desarrollo, versiones y lanzamientos.",docEngineeringTitle:"Arquitectura y calidad",docEngineeringText:"Estructura de la aplicación y controles de calidad.",docFiscalTitle:"Preparación SIF / VERI*FACTU",docFiscalText:"Salvaguardas actuales, cuestiones pendientes y fases futuras.",readMore:"Leer más ↗",footerLocal:"Facturación local",footerDisclaimer:"Proyecto en desarrollo · No es asesoramiento fiscal ni legal"}
+    };
+    const root=document.documentElement,langButton=document.getElementById("language-toggle"),themeButton=document.getElementById("theme-toggle");
+    function setLanguage(lang){const dict=translations[lang]||translations.en;root.lang=lang;document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(dict[key])el.textContent=dict[key]});document.querySelectorAll("[data-i18n-html]").forEach(el=>{const key=el.dataset.i18nHtml;if(dict[key])el.innerHTML=dict[key]});document.querySelectorAll("[data-i18n-label]").forEach(el=>{const key=el.dataset.i18nLabel;if(dict[key])el.setAttribute("aria-label",dict[key])});langButton.textContent=lang==="en"?"ES":"EN";langButton.setAttribute("aria-label",lang==="en"?"Cambiar idioma":"Change language");document.title=lang==="es"?"Invoicer — facturación en tus manos":"Invoicer — invoices, on your terms";document.querySelector('meta[name="description"]').content=lang==="es"?"Invoicer es una aplicación de facturación de escritorio y almacenamiento local para profesionales y pequeñas empresas.":"Invoicer is a local-first desktop invoicing app for freelancers and small businesses.";localStorage.setItem("invoicer-language",lang)}
+    function setTheme(theme){root.dataset.theme=theme;const light=theme==="light";themeButton.textContent=light?"☾ Dark":"☼ Light";themeButton.setAttribute("aria-label",light?"Switch to dark mode":"Switch to light mode");document.querySelector('meta[name="theme-color"]').content=light?"#f4f4ed":"#11130f";localStorage.setItem("invoicer-theme",theme)}
+    setLanguage(localStorage.getItem("invoicer-language")||"en");setTheme(localStorage.getItem("invoicer-theme")||"dark");
+    langButton.addEventListener("click",()=>setLanguage(root.lang==="en"?"es":"en"));themeButton.addEventListener("click",()=>setTheme(root.dataset.theme==="dark"?"light":"dark"));
+  </script>
+</body>
 </html>
