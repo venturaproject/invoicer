@@ -101,11 +101,15 @@ The version in the root `package.json`, `src-tauri/Cargo.toml`, and
 1. Update all three version fields and commit the change.
 2. Push a tag matching the version, for example `v0.2.0`.
 3. The release workflow checks that the tag and all package versions match,
-   then creates a GitHub source release with generated release notes.
+   builds macOS (Apple Silicon and Intel), Linux (x64), and Windows (x64)
+   installers, generates SHA-256 checksums, and publishes them with generated
+   release notes.
 
-The current release workflow does **not** build or publish signed desktop
-installers. Those require platform-specific packaging, signing, and update
-verification before being enabled.
+Release assets are currently **unsigned and not notarized**. macOS may block
+the app by default, and Windows SmartScreen may show a warning. A user must
+manually bypass these warnings to run the installers. Do not treat these
+packages as trusted production distribution until signing and notarization are
+configured and verified. Linux packages are unsigned as well.
 
 ## Documentation
 
