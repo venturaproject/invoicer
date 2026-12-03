@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - "docs/site/**"
+      - "docs/*.md"
+      - "README.md"
+      - "LICENSE"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
