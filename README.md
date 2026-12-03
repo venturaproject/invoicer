@@ -144,5 +144,5 @@ backend, and security conventions are documented in the links above.
 
 ## License
 
-No license has been selected yet. Until a license is added, all rights remain
-reserved by the copyright holder.
+Invoicer is licensed under the **GNU Affero General Public License v3.0
+(AGPL-3.0)**. See [`LICENSE`](LICENSE) for the complete license text.
