@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101a2b">
+    <meta name="description" content="Invoicer is a local-first desktop invoicing app for freelancers and small businesses.">
+    <title>Invoicer — local-first invoicing</title>
+    <style>
+      :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #101a2b; color: #eef4fa; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: radial-gradient(ellipse at 75% 0%, #16484d 0, transparent 38rem), #101a2b; }
+      a { color: #72e1c0; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .wrap { width: min(1080px, calc(100% - 40px)); margin: auto; }
+      header { display: flex; align-items: center; justify-content: space-between; padding: 26px 0; border-bottom: 1px solid #ffffff1c; }
+      .brand { display: flex; align-items: center; gap: 12px; color: #fff; font-size: 1.15rem; font-weight: 750; letter-spacing: -.03em; }
+      .mark { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 11px; background: #35c59b; color: #10251f; font-weight: 900; }
+      nav { display: flex; gap: 22px; font-size: .92rem; }
+      .hero { display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 54px; padding: 100px 0 84px; }
+      .eyebrow { color: #72e1c0; font-size: .8rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+      h1 { max-width: 700px; margin: 16px 0; font-size: clamp(2.8rem, 7vw, 5.2rem); letter-spacing: -.065em; line-height: .98; }
+      .lead { max-width: 650px; color: #bbc8d5; font-size: 1.15rem; line-height: 1.75; }
+      .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+      .button { display: inline-flex; min-height: 44px; align-items: center; padding: 0 18px; border: 1px solid #ffffff35; border-radius: 9px; color: #f5fafc; font-weight: 650; }
+      .button.primary { border-color: #35c59b; background: #35c59b; color: #10251f; }
+      .panel { padding: 26px; border: 1px solid #ffffff20; border-radius: 20px; background: #ffffff08; box-shadow: 0 24px 80px #0003; }
+      .panel h2 { margin: 0 0 18px; font-size: 1rem; color: #bdcbd8; }
+      .row { display: flex; justify-content: space-between; padding: 16px 0; border-top: 1px solid #ffffff15; }
+      .row strong { color: #72e1c0; }
+      section { padding: 56px 0; border-top: 1px solid #ffffff18; }
+      h2 { margin: 0 0 20px; font-size: 1.8rem; letter-spacing: -.04em; }
+      .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .card { padding: 22px; border: 1px solid #ffffff1c; border-radius: 14px; background: #ffffff07; }
+      .card h3 { margin: 0 0 10px; font-size: 1rem; }
+      .card p, .muted { color: #bbc8d5; line-height: 1.7; }
+      .notice { padding: 22px; border-left: 3px solid #f0bf67; border-radius: 8px; background: #f0bf6710; color: #e8d8ba; line-height: 1.7; }
+      footer { padding: 30px 0 48px; color: #9eacbb; font-size: .9rem; }
+      @media (max-width: 760px) { .hero { grid-template-columns: 1fr; gap: 32px; padding: 68px 0; } .grid { grid-template-columns: 1fr; } nav { gap: 12px; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="brand" href="#top"><span class="mark">I</span> Invoicer</a>
+        <nav aria-label="Main navigation"><a href="#features">Features</a><a href="#status">Status</a><a href="#docs">Docs</a></nav>
+      </header>
+      <main id="top">
+        <div class="hero">
+          <div>
+            <div class="eyebrow">Local-first desktop software</div>
+            <h1>Invoicing that keeps your business close.</h1>
+            <p class="lead">A desktop invoicing app for freelancers and small businesses, built with Tauri, React, Rust, and SQLite. The interface currently supports Spanish-language workflows.</p>
+            <div class="actions">
+              <a class="button primary" href="README.html">Project overview</a>
+              <a class="button" href="#docs">Explore documentation</a>
+            </div>
+          </div>
+          <aside class="panel" aria-label="Project at a glance">
+            <h2>At a glance</h2>
+            <div class="row"><span>Storage</span><strong>Local SQLite</strong></div>
+            <div class="row"><span>Desktop</span><strong>Tauri 2</strong></div>
+            <div class="row"><span>Frontend</span><strong>React + TypeScript</strong></div>
+            <div class="row"><span>Backend</span><strong>Rust</strong></div>
+          </aside>
+        </div>
+        <section id="features">
+          <h2>Built for everyday invoicing</h2>
+          <div class="grid">
+            <article class="card"><h3>Keep data local</h3><p>Company, customer, product, invoice, and payment data is stored in the local app database.</p></article>
+            <article class="card"><h3>Draft before issue</h3><p>Prepare editable drafts, then explicitly assign a persistent local number when issuing.</p></article>
+            <article class="card"><h3>Portable records</h3><p>Preview and export PDFs, track payments, and create local backups.</p></article>
+          </div>
+        </section>
+        <section id="status">
+          <h2>Important: current compliance status</h2>
+          <div class="notice"><strong>Invoicer is not certified or declared compliant as Spanish invoicing software or VERI*FACTU.</strong> The current issue workflow is a local development/preparation step. It does not send records to AEAT, generate an official verification QR code, or establish legal compliance. Do not rely on it as a production fiscal invoicing system.</div>
+        </section>
+        <section id="docs">
+          <h2>Documentation</h2>
+          <p class="muted">Repository documentation is maintained in English. See the project README and documentation directory for development setup, architecture, security, and the readiness plan.</p>
+          <div class="grid">
+            <article class="card"><h3><a href="README.html">Project README</a></h3><p>Features, getting started, checks, versioning, and release process.</p></article>
+            <article class="card"><h3><a href="docs/ARCHITECTURE.html">Architecture &amp; engineering</a></h3><p>Frontend, backend, security, and quality conventions for contributors.</p></article>
+            <article class="card"><h3><a href="docs/VERIFACTU.html">SIF / VERI*FACTU</a></h3><p>Current boundaries, implemented safeguards, open decisions, and future phases.</p></article>
+          </div>
+        </section>
+      </main>
+      <footer>Invoicer · Local-first invoicing · This site describes a project in development and is not tax or legal advice.</footer>
+    </div>
+  </body>
+</html>

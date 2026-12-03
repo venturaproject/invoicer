@@ -1,0 +1,42 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  verify-release:
+    name: Verify version and publish source release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify tag and all package versions
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs')
+          const packageVersion = JSON.parse(fs.readFileSync('package.json', 'utf8')).version
+          const cargo = fs.readFileSync('src-tauri/Cargo.toml', 'utf8')
+          const tauri = JSON.parse(fs.readFileSync('src-tauri/tauri.conf.json', 'utf8'))
+          const cargoVersion = cargo.match(/^\[package\][\s\S]*?^version\s*=\s*"([^"]+)"/m)?.[1]
+          const versions = [packageVersion, cargoVersion, tauri.version]
+          if (versions.some((version) => !version) || new Set(versions).size !== 1) {
+            throw new Error(`Version mismatch: ${versions.join(', ')}`)
+          }
+          if (process.env.GITHUB_REF_NAME !== `v${packageVersion}`) {
+            throw new Error(`Tag ${process.env.GITHUB_REF_NAME} must match v${packageVersion}`)
+          }
+          console.log(`Validated Invoicer v${packageVersion}`)
+          NODE
+
+      - name: Create source release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --generate-notes --title "Invoicer $GITHUB_REF_NAME"
